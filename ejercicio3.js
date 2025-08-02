@@ -1,8 +1,4 @@
 
-// CONFIGURACIÓN Y VARIABLES GLOBALES
-// Este archivo maneja la lógica de búsqueda de Pokémon utilizando la PokeAPI, mostrando resultados y errores de manera adecuada.
-
-// URL base de la PokeAPI (CORREGIDA)
 const POKEMON_API = 'https://pokeapi.co/api/v2/pokemon';
 
 // Referencias a elementos del DOM
@@ -18,22 +14,16 @@ const recentList = document.getElementById('recentList');
 let recentSearches = JSON.parse(localStorage.getItem('recentPokemonSearches')) || [];
 
 
-// EVENT LISTENERS
-// Cuando se hace clic en el botón de búsqueda 
-
-
-// Cuando se envía el formulario
 pokemonForm.addEventListener('submit', handleFormSubmit);
 
 // Cargar búsquedas recientes al abrir la página
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('🎮 Pokédx cargada - PokeAPI');
+    console.log('Pokédx cargada - PokeAPI');
     renderRecentSearches();
     testAPIConnection();
 });
 
 
-// FUNCIÓN PRINCIPAL - MANEJAR ENVÍO DEL FORMULARIO
 
 
 async function handleFormSubmit(event) {
@@ -49,10 +39,6 @@ async function handleFormSubmit(event) {
     // Llamar a la función principal de búsqueda
     await searchPokemon(pokemonName);
 }
-
-
-// FUNCIÓN PRINCIPAL PARA BUSCAR POKÉMON - CORREGIDA
-// Esta función maneja la búsqueda de Pokémon, mostrando errores y resultados de manera adecuada.
 
 async function searchPokemon(pokemonName) {
     try {
@@ -97,16 +83,13 @@ async function searchPokemon(pokemonName) {
         addToRecentSearches(pokemonData.name);
         
     } catch (err) {
-        console.error('❌ Error al buscar Pokémon:', err);
+        console.error('Error al buscar Pokémon:', err);
         showError(err.message);
     } finally {
         showLoading(false);
     }
 }
 
-
-// FUNCIÓN PARA MOSTRAR DATOS DEL POKÉMON
-// Esta función muestra los datos del Pokémon en la interfaz de usuario, incluyendo imagen, tipos, habilidades, estadísticas y movimientos.
 
 function displayPokemonData(pokemon) {
     try {
@@ -154,10 +137,6 @@ function displayPokemonData(pokemon) {
         showError('Error al mostrar la información del Pokémon');
     }
 }
-
-
-// FUNCIONES AUXILIARES
-// Estas funciones manejan la visualización de tipos, habilidades, estadísticas y movimientos del Pokémon.
 
 function displayPokemonTypes(types) {
     const typesContainer = document.getElementById('pokemonTypes');
@@ -232,10 +211,6 @@ function displayPokemonMoves(moves) {
     });
 }
 
-
-// BÚSQUEDAS RECIENTES
-// Esta sección maneja las búsquedas recientes, permitiendo al usuario acceder rápidamente a Pokémon que ha buscado anteriormente.
-
 function addToRecentSearches(pokemonName) {
     const formattedName = pokemonName.charAt(0).toUpperCase() + pokemonName.slice(1);
     
@@ -264,27 +239,17 @@ function renderRecentSearches() {
         .join('');
 }
 
-
-// FUNCIONES GLOBALES - CORREGIDAS
-
-
-// CORREGIDO: Eliminar recursión infinita
 window.searchFromRecent = function(pokemonName) {
     console.log(`🔄 Búsqueda desde recientes: ${pokemonName}`);
     pokemonInput.value = pokemonName;
     searchPokemon(pokemonName.toLowerCase());
 };
 
-// CORREGIDO: Función para las sugerencias sin recursión
 window.searchPokemonSuggestion = function(pokemonName) {
     console.log(`💡 Búsqueda desde sugerencia: ${pokemonName}`);
     pokemonInput.value = pokemonName;
     searchPokemon(pokemonName.toLowerCase());
 };
-
-
-// FUNCIONES DE UTILIDAD
-// Estas funciones manejan la visualización de mensajes de carga, errores y resultados del Pokémon.
 
 function showLoading(show) {
     if (show) {
@@ -303,7 +268,7 @@ function showLoading(show) {
 function showError(message) {
     document.getElementById('errorMessage').textContent = message;
     error.style.display = 'block';
-    console.error('❌ Error mostrado:', message);
+    console.error('Error mostrado:', message);
 }
 
 function hideError() {
@@ -317,10 +282,6 @@ function showPokemonResult() {
 function hidePokemonResult() {
     pokemonResult.style.display = 'none';
 }
-
-
-// FUNCIÓN DE PRUEBA
-// Esta función prueba la conectividad con la PokeAPI y muestra un mensaje en la consola.
 
 async function testAPIConnection() {
     try {
@@ -338,10 +299,6 @@ async function testAPIConnection() {
         return false;
     }
 }
-
-
-// EVENT LISTENERS ADICIONALES
-// Estos manejan eventos adicionales como el enfoque en el campo de entrada y la tecla Enter.
 
 pokemonInput.addEventListener('focus', () => {
     hideError();

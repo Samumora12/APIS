@@ -65,13 +65,12 @@ function crearTarjeta(foto) {
 }
 
 
-// Función para limpiar galería
+// Limpiar
 function limpiarGaleria() {
     gallery.innerHTML = '';
     console.log('Galería limpiada');
 }
 
-// Cargar fotos automáticamente al abrir la página
 document.addEventListener('DOMContentLoaded', () => {
     console.log('📱 Página cargada');
     cargarFotos();
