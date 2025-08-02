@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédx - Ejercicio 3</title>
+    <link rel="stylesheet" href="ejercicio3.css">
+    <!-- Preconectar con PokeAPI para mejor rendimiento -->
+    <link rel="preconnect" href="https://pokeapi.co">
+    <link rel="preconnect" href="https://raw.githubusercontent.com">
+</head>
+<body>
+    <div class="container">
+        <header class="pokeDx-header">
+            <div class="header-top">
+                <div class="header-lights">
+                    <div class="light red"></div>
+                    <div class="light yellow"></div>
+                    <div class="light green"></div>
+                </div>
+                <h1>🔴 Pokédex</h1>
+            </div>
+            <p>Descubre información detallada de tus Pokémon favoritos</p>
+        </header>
+
+        <div class="search-container">
+            <form id="pokemonForm" class="pokemon-form">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="pokemonInput" 
+                        placeholder="Buscar Pokémon por nombre o número..."
+                        required
+                        autocomplete="off"
+                        aria-label="Buscar Pokémon">
+                    <button type="submit" id="searchBtn" aria-label="Buscar Pokémon">
+                        <span class="btn-text">🔍 Buscar</span>
+                        <span class="btn-loading" style="display: none;" aria-hidden="true">⏳</span>
+                    </button>
+                </div>
+                <div class="search-suggestions">
+                    <span class="suggestion-chip" onclick="searchPokemonSuggestion('pikachu')" role="button" tabindex="0">Pikachu</span>
+                    <span class="suggestion-chip" onclick="searchPokemonSuggestion('charizard')" role="button" tabindex="0">Charizard</span>
+                    <span class="suggestion-chip" onclick="searchPokemonSuggestion('blastoise')" role="button" tabindex="0">Blastoise</span>
+                    <span class="suggestion-chip" onclick="searchPokemonSuggestion('venusaur')" role="button" tabindex="0">Venusaur</span>
+                    <span class="suggestion-chip" onclick="searchPokemonSuggestion('lucario')" role="button" tabindex="0">Lucario</span>
+                </div>
+            </form>
+        </div>
+
+        <div id="loading" class="loading" role="status" aria-live="polite">
+            <div class="pokeball-spinner">
+                <div class="pokeball"></div>
+            </div>
+            <p>Buscando Pokémon...</p>
+        </div>
+
+        <div id="error" class="error" role="alert" aria-live="assertive">
+            <div class="error-icon">❌</div>
+            <h3>Pokémon no encontrado</h3>
+            <p id="errorMessage">Verifica el nombre o número e intenta nuevamente</p>
+        </div>
+
+        <div id="pokemonResult" class="pokemon-result" role="main">
+            <div class="pokemon-card">
+                <div class="pokemon-header">
+                    <div class="pokemon-id-name">
+                        <h2 id="pokemonName">Pokémon</h2>
+                        <span id="pokemonId" class="pokemon-id">#001</span>
+                    </div>
+                    <div class="pokemon-types" id="pokemonTypes" aria-label="Tipos del Pokémon">
+                        <!-- Los tipos se agregan dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="pokemon-image-container">
+                    <img id="pokemonImage" src="" alt="Imagen del Pokémon" class="pokemon-image" loading="lazy">
+                    <div class="pokemon-stats-mini">
+                        <div class="mini-stat">
+                            <span class="mini-stat-label">Altura</span>
+                            <span id="pokemonHeight" class="mini-stat-value">-</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-label">Peso</span>
+                            <span id="pokemonWeight" class="mini-stat-value">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pokemon-details">
+                    <div class="detail-section">
+                        <h3>⚡ Habilidades</h3>
+                        <div id="pokemonAbilities" class="abilities-list" aria-label="Lista de habilidades">
+                            <!-- Las habilidades se agregan dinámicamente -->
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>📊 Estadísticas Base</h3>
+                        <div id="pokemonStats" class="stats-container" aria-label="Estadísticas del Pokémon">
+                            <!-- Las estadísticas se agregan dinámicamente -->
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>🎯 Movimientos</h3>
+                        <div id="pokemonMoves" class="moves-container" aria-label="Movimientos del Pokémon">
+                            <!-- Los movimientos se agregan dinámicamente -->
+                            <p class="moves-note">Mostrando los primeros 20 movimientos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="recent-searches">
+            <h3>🕒 Búsquedas Recientes</h3>
+            <div id="recentList" class="recent-list" aria-label="Lista de búsquedas recientes">
+                <p class="no-recent">No hay búsquedas recientes</p>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <p>🎮 Datos proporcionados por <a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer">PokéAPI</a></p>
+        </footer>
+    </div>
+
+    <script src="ejercicio3.js"></script>
+</body>
+</html>

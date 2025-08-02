@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Clima - Ejercicio 2</title>
+    <link rel="stylesheet" href="ejercicio2.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>🌤️ Buscador de Clima</h1>
+            <p>Consulta el clima actual de cualquier ciudad del mundo</p>
+        </header>
+
+        <div class="search-container">
+            <form id="weatherForm" class="weather-form">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        placeholder="Escribe el nombre de una ciudad..."
+                        required
+                        autocomplete="off">
+                    <button type="submit" id="searchBtn">
+                        <span class="btn-text">🔍 Buscar</span>
+                        <span class="btn-loading" style="display: none;">⏳</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Consultando el clima...</p>
+        </div>
+
+        <div id="error" class="error">
+            <div class="error-icon">❌</div>
+            <h3>Error al obtener el clima</h3>
+            <p id="errorMessage">Por favor, verifica el nombre de la ciudad e intenta nuevamente</p>
+        </div>
+
+        <div id="weatherResult" class="weather-result">
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h2 id="cityName">Ciudad</h2>
+                    <img id="weatherIcon" src="" alt="Clima" class="weather-icon">
+                </div>
+                
+                <div class="temperature-display">
+                    <span id="temperature" class="temperature">--°</span>
+                    <div class="temperature-details">
+                        <span id="weatherDescription" class="description">Descripción</span>
+                        <span id="feelsLike" class="feels-like">Sensación térmica: --°</span>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">💧 Humedad</span>
+                        <span id="humidity" class="detail-value">--%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">🌪️ Viento</span>
+                        <span id="windSpeed" class="detail-value">-- km/h</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">🌡️ Presión</span>
+                        <span id="pressure" class="detail-value">-- hPa</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">👁️ Visibilidad</span>
+                        <span id="visibility" class="detail-value">-- km</span>
+                    </div>
+                </div>
+
+                <div class="additional-info">
+                    <div class="country-info">
+                        <span id="country" class="country">País</span>
+                    </div>
+                    <div class="coordinates">
+                        <span id="coordinates" class="coords">Coordenadas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="recent-searches">
+            <h3>🕒 Búsquedas Recientes</h3>
+            <div id="recentList" class="recent-list">
+                <p class="no-recent">No hay búsquedas recientes</p>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <p>🌍 Datos proporcionados por <a href="https://openweathermap.org" target="_blank">OpenWeatherMap</a></p>
+        </footer>
+    </div>
+
+    <script src="ejercicio2.js"></script>
+</body>
+</html>
